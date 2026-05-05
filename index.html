@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  font-family:'Algerian',sans-serif;
+  background: radial-gradient(circle at top, #2b1055, #09001f);
+  color:black;
+  font-weight: bold;
+}
+
+/* BACKGROUND PARTICLES */
+body::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background: radial-gradient(circle, rgba(255,215,0,0.12) 1px, transparent 1px);
+  background-size:50px 50px;
+  animation:moveBg 20s linear infinite;
+}
+@keyframes moveBg{
+  100%{transform:translate(-200px,-200px)}
+}
+
+/* HEADER */
+h1{
+  position:absolute;
+  top:25px;
+  width:100%;
+  text-align:center;
+  font-size:2.5rem;
+  font-family:'Playfair Display',serif;
+  background:linear-gradient(90deg,gold,pink,gold);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px gold}
+  to{text-shadow:0 0 25px pink}
+}
+
+/* TRAITS */
+.traits{
+  position:absolute;
+  top:100px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.trait{
+  color:white;
+  padding:12px 18px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.2);
+  opacity:0;
+  animation:fadeUp 1s forwards;
+}
+.trait:nth-child(1){animation-delay:.5s}
+.trait:nth-child(2){animation-delay:1s}
+.trait:nth-child(3){animation-delay:1.5s}
+.trait:nth-child(4){animation-delay:2s}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(-10px)}
+}
+
+/* GIFT */
+.gift{
+  position:absolute;
+  top:55%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:150px;height:150px;
+  cursor:pointer;
+  animation:float 3s ease-in-out infinite;
+}
+.box{
+  width:100%;height:100%;
+  background:linear-gradient(145deg,gold,#ff4da6);
+  border-radius:15px;
+  position:relative;
+}
+.lid{
+  position:absolute;
+  width:100%;height:40%;
+  background:linear-gradient(145deg,#ff4da6,gold);
+  border-radius:15px 15px 0 0;
+  transition:1s;
+}
+.ribbon{
+  position:absolute;
+  width:20px;height:100%;
+  background:white;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+@keyframes float{
+  50%{transform:translate(-50%,-60%)}
+}
+
+/* LETTER */
+.letter{
+  position:absolute;
+  top:50%;left:50%;
+  width:0;height:0;
+  transform:translate(-50%,-50%) scale(0.8);
+  background:linear-gradient(145deg,#fff8e7,#ffe0f0);
+  border-radius:25px;
+  padding:40px;
+  opacity:0;
+  overflow:hidden;
+  transition:1.2s;
+  box-shadow:0 0 40px rgba(255,215,0,0.5),
+             inset 0 0 30px rgba(255,255,255,0.6);
+}
+
+/* GOLD BORDER */
+.letter::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:2px;
+  border-radius:25px;
+  background:linear-gradient(45deg,gold,pink,gold);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,
+               linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  animation:borderGlow 4s linear infinite;
+}
+@keyframes borderGlow{
+  100%{filter:hue-rotate(360deg)}
+}
+
+.letter.active{
+  width:85%;
+  height:75%;
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+/* CONTENT */
+.letter-content{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.letter-title{
+  text-align:center;
+  font-size:2rem;
+  font-family:'Playfair Display',serif;
+  background:linear-gradient(90deg,gold,#ff4da6);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:shimmer 3s infinite;
+}
+@keyframes shimmer{
+  50%{filter:brightness(1.5)}
+}
+
+.message{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:15px;
+  text-align:center;
+  font-size:1.2rem;
+}
+.message span{
+  opacity:0;
+  animation:reveal 1s forwards;
+}
+.message span:nth-child(1){animation-delay:.5s}
+.message span:nth-child(2){animation-delay:1.5s}
+.message span:nth-child(3){animation-delay:2.5s}
+.message span:nth-child(4){animation-delay:3.5s}
+.message span:nth-child(5){animation-delay:4.5s}
+
+@keyframes reveal{
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* CORNERS */
+.corner{
+  position:absolute;
+  width:60px;height:60px;
+  border:2px solid gold;
+  opacity:.6;
+}
+.top-left{top:10px;left:10px;border-right:none;border-bottom:none}
+.top-right{top:10px;right:10px;border-left:none;border-bottom:none}
+.bottom-left{bottom:10px;left:10px;border-right:none;border-top:none}
+.bottom-right{bottom:10px;right:10px;border-left:none;border-top:none}
+
+/* FLOAT DECOR */
+.float-decor{
+  position:absolute;
+  font-size:18px;
+  animation:floatDecor 4s infinite;
+}
+@keyframes floatDecor{
+  50%{transform:translateY(-10px)}
+}
+
+/* SPARKLES */
+.sparkle{
+  position:absolute;
+  width:6px;height:6px;
+  background:gold;
+  border-radius:50%;
+  animation:sparkle 2s infinite;
+}
+@keyframes sparkle{
+  50%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(0)}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Wish You a Very Happy Birthday Punam Tendolkar 🎂</h1>
+
+<div class="traits">
+  <div class="trait">✨ Incredible Friend</div>
+  <div class="trait">🌟 Inspiring Soul</div>
+  <div class="trait">💖 Kind Heart</div>
+  <div class="trait">🔥 Unstoppable Spirit</div>
+</div>
+
+<div class="gift" onclick="openGift()">
+  <div class="box">
+    <div class="lid" id="lid"></div>
+    <div class="ribbon"></div>
+  </div>
+</div>
+
+<div class="letter" id="letter">
+
+  <div class="corner top-left"></div>
+  <div class="corner top-right"></div>
+  <div class="corner bottom-left"></div>
+  <div class="corner bottom-right"></div>
+
+  <div class="letter-content">
+    <div class="letter-title">💌 A Special Message</div>
+
+    <div class="message">
+<span>
+  <br><br>
+• Thanks for being my friend — open, natural, pure, kind, and a wonderfully idiotic friend in the best way.<br><br>
+
+• Wishing you a very happy birthday! Hope all your dreams come true and you travel the world, enjoying every bit of its beauty.<br><br>
+
+• You’re the man of your family — make your parents proud and happy.<br><br>
+
+• You asked for a gift… isn’t my friendship enough? Or should I send ₹5? Just kidding 😄<br><br>
+
+• Gift 1: I made this website (okay, AI helped, but I still put in effort).<br>
+• Gift 2: I donated 5 tiffins this morning in your name.<br>
+• Gift 3: I cleared most of your monitoring alert pending incidents — only around 21 left.<br><br>
+
+• That’s my gift — I don’t think I can give anything better. Hope you like it… otherwise, baad mein jao 😜<br><br>
+
+• Thanks for reading this message.<br><br>
+
+• Beizzati part 😈: Zindagi mei qya bigada bolke birthday celebrate kar rha, It’s just another random day — chup chap bartan dhoke so jao Punam tondaya. Bye<br><br>
+
+<br><br>
+</span>
+    </div>
+  </div>
+
+  <div class="float-decor" style="top:15%;left:10%">✨</div>
+  <div class="float-decor" style="top:25%;right:12%">💖</div>
+  <div class="float-decor" style="bottom:20%;left:15%">⭐</div>
+  <div class="float-decor" style="bottom:15%;right:10%">🎈</div>
+
+</div>
+
+<script>
+function openGift(){
+  document.getElementById("lid").style.transform="rotateX(120deg)";
+  setTimeout(()=>{
+    document.getElementById("letter").classList.add("active");
+  },800);
+
+  for(let i=0;i<50;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.style.top=Math.random()*100+"%";
+    s.style.left=Math.random()*100+"%";
+    s.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(s);
+  }
+}
+</script>
+
+</body>
+</html>
